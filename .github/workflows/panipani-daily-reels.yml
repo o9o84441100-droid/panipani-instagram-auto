@@ -2,16 +2,6 @@ name: Panipani genuine Canva Reels automatic publishing
 # Real Canva Connect API -> reviewed text contract -> GitHub Pages -> Instagram official API.
 # Keep this fail-closed until automated publication is explicitly released.
 on:
-  schedule:
-    - cron: '17 * * * *' # Recheck due slots when the main cron delivery is delayed.
-    - cron: '5 23 * * *'  # 08:05 JST on next calendar day
-    - cron: '5 1 * * *'   # 10:05 JST
-    - cron: '5 3 * * *'   # 12:05 JST
-    - cron: '5 9 * * *'   # 18:05 JST
-    - cron: '5 12 * * *'  # 21:05 JST
-  push:
-    branches: [main]
-    paths: ['ci/recover-posting-20261014.txt']
   workflow_dispatch:
     inputs:
       slot:
@@ -31,7 +21,7 @@ permissions:
   id-token: write
   issues: write
 env:
-  PANIPANI_PUBLICATION_ENABLED: 'true'  # Set 'false' to pause all scheduled posting safely.
+  PANIPANI_PUBLICATION_ENABLED: 'false'  # Set 'false' to pause all scheduled posting safely.
 concurrency:
   group: panipani-canva-oauth
   cancel-in-progress: false
